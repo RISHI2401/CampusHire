@@ -1,0 +1,24 @@
+/* Minimal custom CSS to complement Bootstrap */
+body {
+    background-color: #f8f9fa;
+}
+
+/* Cleaner card presentation */
+.card {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 8px;
+}
+
+/* Subtle navbar shadow */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+}
+
+/* Simple table contrast */
+.table th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+}

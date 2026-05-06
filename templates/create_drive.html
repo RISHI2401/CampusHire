@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h3 class="mb-2">Create Placement Drive</h3>
+            <p class="text-muted mb-4">Submit a new job opening for the administrators to approve.</p>
+            
+            <form method="POST" action="{{ url_for('company.create_drive') }}">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Job Title</label>
+                    <input type="text" name="title" class="form-control" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Description (Role, Requirements, etc.)</label>
+                    <textarea name="description" rows="5" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Drive</button>
+                <a href="{{ url_for('company.company_dashboard') }}" class="btn btn-outline-secondary ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

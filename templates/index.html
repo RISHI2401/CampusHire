@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row align-items-center mt-5">
+    <div class="col-md-8 offset-md-2 text-center">
+        <h1 class="display-5 fw-bold mb-3">Welcome to CampusHire</h1>
+        <p class="lead text-muted mb-4">The centralized placement portal seamlessly connecting university talent with top tier companies.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg px-4">Log In</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary btn-lg px-4">Create Account</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

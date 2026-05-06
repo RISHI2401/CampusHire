@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+        <div class="card p-4">
+            <h3 class="mb-4 text-center">Update Profile</h3>
+            <form method="POST" action="{{ url_for('student.profile') }}" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label text-muted">CGPA</label>
+                    <input type="number" step="0.01" name="cgpa" value="{{ student.cgpa }}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted">Branch</label>
+                    <input type="text" name="branch" value="{{ student.branch }}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted">Contact Info</label>
+                    <input type="text" name="contact" value="{{ student.contact }}" class="form-control">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-muted">Resume Upload (PDF/DOCX)</label>
+                    <input type="file" name="resume" class="form-control">
+                    {% if student.resume %}
+                        <small class="text-success mt-1 d-block">Current resume: {{ student.resume }}</small>
+                    {% endif %}
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Update Profile</button>
+            </form>
+            <div class="text-center mt-3">
+                <a href="{{ url_for('student.student_dashboard') }}" class="text-decoration-none">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

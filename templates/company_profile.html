@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+        <div class="card p-4">
+            <h3 class="mb-4 text-center">Company Profile</h3>
+            <form method="POST" action="{{ url_for('company.profile') }}">
+                <div class="mb-3">
+                    <label class="form-label text-muted">Company Presentation Name</label>
+                    <input type="text" name="company_name" value="{{ company.company_name }}" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+            </form>
+            <div class="text-center mt-3">
+                <a href="{{ url_for('company.company_dashboard') }}" class="text-decoration-none">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

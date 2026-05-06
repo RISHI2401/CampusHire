@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Student Dashboard</h2>
+    <a href="{{ url_for('student.profile') }}" class="btn btn-outline-secondary">Update Profile</a>
+</div>
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-white"><h5 class="m-0">My Applications</h5></div>
+            <div class="card-body p-0">
+                {% if applications %}
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="ps-3">Drive</th>
+                                    <th>Company</th>
+                                    <th class="pe-3 text-end">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for app in applications %}
+                                <tr>
+                                    <td class="ps-3"><strong>{{ app.title }}</strong></td>
+                                    <td>{{ app.company_name }}</td>
+                                    <td class="pe-3 text-end">
+                                        <span class="badge bg-{% if app.status == 'selected' %}success{% elif app.status == 'rejected' %}danger{% elif app.status == 'shortlisted' %}info text-dark{% else %}secondary{% endif %}">
+                                            {{ app.status|title }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted m-0 p-3">You haven't applied to any drives yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-white"><h5 class="m-0">Available Placement Drives</h5></div>
+            <div class="card-body p-0">
+                {% if drives %}
+                    <ul class="list-group list-group-flush">
+                    {% for drive in drives %}
+                        <li class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h5 class="mb-1 fw-bold">{{ drive.title }} <small class="text-muted">at {{ drive.company_name }}</small></h5>
+                                    <p class="mb-0 text-muted">{{ drive.description }}</p>
+                                </div>
+                                <form action="{{ url_for('student.apply_drive', drive_id=drive.id) }}" method="POST">
+                                    <button type="submit" class="btn btn-primary">Apply Now</button>
+                                </form>
+                            </div>
+                        </li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="p-3 text-muted">No new drives available at the moment.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

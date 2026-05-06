@@ -1,0 +1,72 @@
+openapi: 3.0.0
+info:
+  title: CampusHire Portal Routes
+  description: Internal Route definitions utilized by the Flask CampusHire application.
+  version: 1.0.0
+paths:
+  /login:
+    post:
+      summary: Authenticates a user and creates a session cookie.
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '302':
+          description: Redirection to respective dashboard.
+          
+  /register:
+    post:
+      summary: Registers a new student or company account sequentially inserting sub-profiles.
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                role:
+                  type: string
+                  
+  /admin/approve_company/{user_id}:
+    post:
+      summary: Manually activates a pending company account.
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            
+  /student/apply/{drive_id}:
+    post:
+      summary: Submits a new application tracking junction for a placement drive natively.
+      parameters:
+        - name: drive_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            
+  /company/drive/new:
+    post:
+      summary: Posts a new placement drive into the database natively flagged as pending.
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string

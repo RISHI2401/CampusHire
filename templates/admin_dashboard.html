@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Admin Dashboard</h2>
+    <a href="{{ url_for('admin.view_all') }}" class="btn btn-outline-primary">View All System Data</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Students</h5>
+                <h3 class="card-text">{{ stats.students }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Companies</h5>
+                <h3 class="card-text">{{ stats.companies }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title text-white">Total Drives</h5>
+                <h3 class="card-text text-white">{{ stats.drives }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title text-white">Total Applications</h5>
+                <h3 class="card-text text-white">{{ stats.apps }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-white"><h5 class="m-0">Pending Companies</h5></div>
+            <div class="card-body">
+                {% if companies %}
+                    <ul class="list-group list-group-flush">
+                    {% for comp in companies %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <strong>{{ comp.username }}</strong>
+                            <div class="d-flex gap-2">
+                                <form action="{{ url_for('admin.approve_company', user_id=comp.id) }}" method="POST" class="m-0">
+                                    <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                </form>
+                                <form action="{{ url_for('admin.reject_company', user_id=comp.id) }}" method="POST" class="m-0">
+                                    <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                </form>
+                            </div>
+                        </li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted m-0">No pending companies.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-white"><h5 class="m-0">Search Operations (Students & Companies)</h5></div>
+            <div class="card-body">
+                <form method="GET" action="{{ url_for('admin.admin_dashboard') }}" class="d-flex mb-3">
+                    <input type="text" name="q" value="{{ search_query }}" class="form-control me-2" placeholder="Search name, ID, or contact...">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
+                
+                {% if search_query %}
+                    {% if users %}
+                        <ul class="list-group list-group-flush">
+                        {% for u in users %}
+                            <li class="list-group-item px-0">
+                                <strong>{{ u.username }}</strong> 
+                                {% if u.company_name %}({{ u.company_name }}){% endif %}
+                                <span class="badge bg-secondary ms-2">{{ u.role }}</span>
+                                <span class="float-end">
+                                    <span class="text-muted me-2">{{ u.status|title }}</span>
+                                    {% if u.status != 'blacklisted' %}
+                                    <form action="{{ url_for('admin.blacklist_user', user_id=u.id) }}" method="POST" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Blacklist</button>
+                                    </form>
+                                    {% endif %}
+                                </span>
+                            </li>
+                        {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted m-0">No users found.</p>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white"><h5 class="m-0">Pending Placement Drives</h5></div>
+    <div class="card-body p-0">
+        {% if drives %}
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-3">Drive Details</th>
+                            <th>Company</th>
+                            <th class="pe-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for drive in drives %}
+                        <tr>
+                            <td class="ps-3">
+                                <strong>{{ drive.title }}</strong><br>
+                                <small class="text-muted">{{ drive.description }}</small>
+                            </td>
+                            <td class="align-middle">{{ drive.company_name }}</td>
+                            <td class="align-middle pe-3">
+                                <div class="d-flex gap-2">
+                                    <form action="{{ url_for('admin.approve_drive', drive_id=drive.id) }}" method="POST" class="m-0">
+                                        <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                    </form>
+                                    <form action="{{ url_for('admin.reject_drive', drive_id=drive.id) }}" method="POST" class="m-0">
+                                        <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted m-0 p-3">No pending drives.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

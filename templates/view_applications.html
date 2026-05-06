@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Applicants for <span class="text-primary">{{ drive.title }}</span></h2>
+    <a href="{{ url_for('company.company_dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        {% if applications %}
+            <div class="table-responsive">
+                <table class="table mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th class="ps-3">Student Name</th>
+                            <th>Application Status</th>
+                            <th class="pe-3 text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for app in applications %}
+                        <tr>
+                            <td class="ps-3 fw-bold">{{ app.student_name }}</td>
+                            <td>
+                                <span class="badge bg-{% if app.status == 'selected' %}success{% elif app.status == 'rejected' %}danger{% elif app.status == 'shortlisted' %}info text-dark{% else %}secondary{% endif %}">
+                                    {{ app.status|title }}
+                                </span>
+                            </td>
+                            <td class="pe-3 text-end">
+                                {% if app.status == 'applied' or app.status == 'shortlisted' %}
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <form action="{{ url_for('company.update_application', app_id=app.id) }}" method="POST" class="m-0">
+                                            <input type="hidden" name="drive_id" value="{{ drive.id }}">
+                                            <input type="hidden" name="status" value="shortlisted">
+                                            <button type="submit" class="btn btn-sm btn-info text-white">Shortlist</button>
+                                        </form>
+                                        <form action="{{ url_for('company.update_application', app_id=app.id) }}" method="POST" class="m-0">
+                                            <input type="hidden" name="drive_id" value="{{ drive.id }}">
+                                            <input type="hidden" name="status" value="selected">
+                                            <button type="submit" class="btn btn-sm btn-success">Select</button>
+                                        </form>
+                                        <form action="{{ url_for('company.update_application', app_id=app.id) }}" method="POST" class="m-0">
+                                            <input type="hidden" name="drive_id" value="{{ drive.id }}">
+                                            <input type="hidden" name="status" value="rejected">
+                                            <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                        </form>
+                                    </div>
+                                {% else %}
+                                    <span class="text-muted fst-italic">Reviewed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted m-0 p-3">No students have applied to this drive yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
